@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Home from "./Home";
 import Soon from "./Soon";
+import Relato from "./Relato";
 
 export type PageId = "inicio"|"duvidas"|"relato"|"reclamacoes"|"documentos"|"legislacao"|"config";
 const NAV: { id: PageId; label: string; etapa?: number; desc?: string }[] = [
@@ -35,7 +36,7 @@ export default function App() {
         <div className="px-5 py-4 text-xs text-white/50 border-t border-white/10">Ferramenta de apoio. A decisão final é do servidor.</div>
       </aside>
       <main className="flex-1 p-8 max-w-5xl">
-        {page === "inicio" ? <Home go={setPage} /> : <Soon title={current.label} etapa={current.etapa!} desc={current.desc!} />}
+        {page === "inicio" ? <Home go={setPage} /> : page === "relato" ? <Relato /> : <Soon title={current.label} etapa={current.etapa!} desc={current.desc!} />}
       </main>
     </div>
   );
